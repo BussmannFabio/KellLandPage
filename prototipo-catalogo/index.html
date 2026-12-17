@@ -40,7 +40,7 @@
       </nav>
 
       <div class="header-actions">
-        <button class="button button-outline header-order" type="button" data-open-order hidden>
+        <button class="button button-outline header-order" type="button" aria-label="Meu pedido" data-open-order hidden>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path d="M6 7h12l-1 13H7L6 7Z"/>
             <path d="M9 7a3 3 0 0 1 6 0"/>
@@ -64,12 +64,6 @@
 
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <picture class="hero-campaign">
-        <source media="(max-width: 540px)" srcset="./assets/campanha-bem-estar-mobile.webp" width="900" height="1200">
-        <img src="./assets/campanha-bem-estar-desktop.webp"
-             alt="Modelo adulta usando uma peça rosa Kellynha em um ambiente iluminado por luz natural"
-             width="1920" height="900" fetchpriority="high">
-      </picture>
       <div class="container hero-content">
         <div class="hero-copy">
           <h1 id="hero-title">Conforto que faz bem.</h1>
@@ -80,6 +74,12 @@
           </div>
         </div>
       </div>
+      <picture class="hero-campaign">
+        <source media="(max-width: 540px)" srcset="./assets/campanha-bem-estar-mobile.webp" width="900" height="1200">
+        <img src="./assets/campanha-bem-estar-desktop.webp"
+             alt="Modelo adulta usando uma peça rosa Kellynha em um ambiente iluminado por luz natural"
+             width="1920" height="900" fetchpriority="high">
+      </picture>
     </section>
 
     <section class="section catalog" id="produtos" aria-labelledby="catalog-title">
@@ -90,12 +90,8 @@
         </div>
 
         <div class="catalog-controls" data-catalog-controls hidden>
-          <div class="filters" role="group" aria-label="Filtrar por linha">
+          <div class="filters" role="group" aria-label="Filtrar por linha" data-category-filters>
             <button type="button" data-category="todos" aria-pressed="true">Todos</button>
-            <button type="button" data-category="feminino-adulto" aria-pressed="false">Feminino adulto</button>
-            <button type="button" data-category="feminino-infantil" aria-pressed="false">Feminino infantil</button>
-            <button type="button" data-category="masculino-infantil" aria-pressed="false">Masculino infantil</button>
-            <button type="button" data-category="masculino-adulto" aria-pressed="false">Masculino adulto</button>
           </div>
           <label class="search-label" for="catalog-search">
             <span class="sr-only">Buscar por modelo ou referência</span>

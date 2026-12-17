@@ -48,3 +48,25 @@ test('as fotos anunciadas existem e as referências sem foto ficam identificadas
   }
   assert.deepEqual(pendentes, ['100', '1001']);
 });
+
+test('organiza a mensagem pela linha, referência numérica e ordem da grade', () => {
+  const mensagem = montarMensagem([
+    boxer(60),
+    { ref: '23', tamanho: 'G', pecas: 60 },
+    manga(60),
+    { ref: '328', tamanho: 'P', pecas: 60 },
+    { ref: '23', tamanho: 'P', pecas: 60 },
+    { ref: '280', tamanho: 'P', pecas: 60 },
+  ]);
+  assert.deepEqual(
+    [...mensagem.matchAll(/Ref\. (\d+) — .*? — ([^—]+) — Tam\. (\w+)/g)].map(([, ref, linha, tamanho]) => [ref, linha, tamanho]),
+    [
+      ['328', 'Feminino adulto', 'P'],
+      ['760', 'Feminino adulto', 'M'],
+      ['23', 'Feminino infantil', 'P'],
+      ['23', 'Feminino infantil', 'G'],
+      ['280', 'Feminino infantil', 'P'],
+      ['1000', 'Masculino infantil', 'G'],
+    ],
+  );
+});

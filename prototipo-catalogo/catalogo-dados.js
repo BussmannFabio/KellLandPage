@@ -1,10 +1,9 @@
-// Grade confirmada para os modelos já cadastrados no Kellynha App.
+// As referências com grade vazia ficam disponíveis para consulta.
 export const CATEGORIAS = {
   'feminino-adulto': 'Feminino adulto',
   'feminino-infantil': 'Feminino infantil',
   'masculino-infantil': 'Masculino infantil',
   'masculino-adulto': 'Masculino adulto',
-  consulta: 'Mais referências',
 };
 
 export const produtos = [
@@ -18,24 +17,22 @@ export const produtos = [
   { ref: '1100', nome: 'Cueca slip lisa', categoria: 'masculino-infantil', tamanhos: [] },
   { ref: '1120', nome: 'Cueca slip com aplicação', categoria: 'masculino-infantil', tamanhos: [] },
   { ref: '1130', nome: 'Cueca slip com elástico aparente', categoria: 'masculino-infantil', tamanhos: [] },
-  ...[
-    ['230', 'Calcinha franzida'],
-    ['290', 'Calcinha com acabamento em renda'],
-    ['323', 'Calcinha com aplicação'],
-    ['338', 'Calcinha de cintura alta estampada'],
-    ['340', 'Calcinha com estampa floral'],
-    ['341', 'Calcinha estampada'],
-    ['600', 'Calcinha de cintura alta lisa'],
-    ['700', 'Tanga lisa'],
-    ['730', 'Calcinha lisa'],
-    ['740', 'Calcinha estampada com acabamento contrastante'],
-    ['770', 'Calcinha lisa preta'],
-    ['880', 'Calcinha franzida lisa'],
-    ['1310', 'Shortinho liso'],
-    ['1410', 'Shortinho estampado'],
-    ['1500', 'Calcinha com estampa floral'],
-    ['1510', 'Shortinho com elástico aparente'],
-  ].map(([ref, nome]) => ({ ref, nome, categoria: 'consulta', tamanhos: [] })),
+  { ref: '230', nome: 'Calcinha franzida', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '290', nome: 'Calcinha com acabamento em renda', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '323', nome: 'Calcinha com aplicação', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '338', nome: 'Calcinha de cintura alta estampada', categoria: 'feminino-adulto', tamanhos: [] },
+  { ref: '340', nome: 'Calcinha com estampa floral', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '341', nome: 'Calcinha estampada', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '600', nome: 'Calcinha de cintura alta lisa', categoria: 'feminino-adulto', tamanhos: [] },
+  { ref: '700', nome: 'Tanga lisa', categoria: 'feminino-adulto', tamanhos: [] },
+  { ref: '730', nome: 'Calcinha lisa', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '740', nome: 'Calcinha estampada com acabamento contrastante', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '770', nome: 'Calcinha lisa preta', categoria: 'feminino-adulto', tamanhos: [] },
+  { ref: '880', nome: 'Calcinha franzida lisa', categoria: 'feminino-adulto', tamanhos: [] },
+  { ref: '1310', nome: 'Shortinho liso', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '1410', nome: 'Shortinho estampado', categoria: 'feminino-infantil', tamanhos: [] },
+  { ref: '1500', nome: 'Calcinha com estampa floral', categoria: 'feminino-adulto', tamanhos: [] },
+  { ref: '1510', nome: 'Shortinho com elástico aparente', categoria: 'feminino-adulto', tamanhos: [] },
   { ref: '100', nome: 'Cueca lisa adulto', categoria: 'masculino-adulto', tamanhos: ['P', 'M', 'G'] },
   { ref: '1001', nome: 'Cueca lisa adulto GG', categoria: 'masculino-adulto', tamanhos: ['GG'] },
 ];

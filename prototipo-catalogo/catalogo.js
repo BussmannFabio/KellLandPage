@@ -8,11 +8,27 @@ const LIMITE_PECAS_POR_TAMANHO = 1_000_000;
 const CHAVE_PEDIDO = 'kellynha:pedido:v1';
 const WHATSAPP = 'https://wa.me/5512991464471';
 const numero = new Intl.NumberFormat('pt-BR');
+const categorias = Object.entries(CATEGORIAS);
+const ordemCategorias = new Map(categorias.map(([id], indice) => [id, indice]));
 const porReferencia = new Map(produtos.map(produto => [produto.ref, produto]));
 const quantidadeValida = pecas => Number.isSafeInteger(pecas) && pecas >= MINIMO_PECAS
   && pecas <= LIMITE_PECAS_POR_TAMANHO && pecas % MULTIPLO_PECAS === 0;
 const chave = (ref, tamanho) => `${ref}/${tamanho}`;
 const normalizar = texto => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+
+function compararProdutos(a, b) {
+  return ordemCategorias.get(a.categoria) - ordemCategorias.get(b.categoria)
+    || Number(a.ref) - Number(b.ref);
+}
+
+function ordenarPedido(itens) {
+  return [...itens].sort((a, b) => {
+    const produtoA = porReferencia.get(a.ref);
+    const produtoB = porReferencia.get(b.ref);
+    return compararProdutos(produtoA, produtoB)
+      || produtoA.tamanhos.indexOf(a.tamanho) - produtoA.tamanhos.indexOf(b.tamanho);
+  });
+}
 
 export function formatarQuantidade(pecas) {
   const unidades = `${numero.format(pecas)} ${pecas === 1 ? 'peça' : 'peças'}`;
@@ -65,7 +81,10 @@ export function montarMensagem(entrada, { canal = 'Atacado', destino = '', nome 
     ...(telefone.trim() ? [`Telefone: ${telefone.trim()}`] : []),
     ...(endereco ? [`Endereço: ${endereco}`] : []),
     '',
-    ...itens.map(item => `• Ref. ${item.ref} — ${porReferencia.get(item.ref).nome} — Tam. ${item.tamanho} — ${formatarQuantidade(item.pecas)} — ${formatarEmbalagens(item.ref, item.pecas)}`),
+    ...ordenarPedido(itens).map(item => {
+      const produto = porReferencia.get(item.ref);
+      return `• Ref. ${item.ref} — ${produto.nome} — ${CATEGORIAS[produto.categoria]} — Tam. ${item.tamanho} — ${formatarQuantidade(item.pecas)} — ${formatarEmbalagens(item.ref, item.pecas)}`;
+    }),
     '',
     `Total: ${resumir(itens)}.`,
     ...(notas ? ['', `Observações: ${notas}`] : []),
@@ -84,7 +103,15 @@ function iniciarCatalogo() {
   if (!catalogo) return;
 
   const controles = document.querySelector('[data-catalog-controls]');
-  const filtros = [...document.querySelectorAll('[data-category]')];
+  const filtrosContainer = controles.querySelector('[data-category-filters]');
+  for (const [id, nome] of categorias) {
+    const filtro = criar('button', '', nome);
+    filtro.type = 'button';
+    filtro.dataset.category = id;
+    filtro.setAttribute('aria-pressed', 'false');
+    filtrosContainer.append(filtro);
+  }
+  const filtros = [...filtrosContainer.querySelectorAll('[data-category]')];
   const busca = document.querySelector('#catalog-search');
   const vazio = document.querySelector('[data-catalog-empty]');
   const resultados = document.querySelector('[data-result-count]');
@@ -210,12 +237,13 @@ function iniciarCatalogo() {
       linha.append(remover);
       pedidoLinhas.append(linha);
     }
-    for (const item of itens) {
+    for (const item of ordenarPedido(itens)) {
       const produto = porReferencia.get(item.ref);
       const linha = criar('div', 'order-line');
       const descricao = criar('div');
       descricao.append(
         criar('strong', '', produto.nome),
+        criar('small', '', CATEGORIAS[produto.categoria]),
         criar('small', '', `Ref. ${item.ref} · Tam. ${item.tamanho}`),
       );
       const detalhe = criar('small', '', formatarEmbalagens(item.ref, item.pecas));
@@ -350,8 +378,7 @@ function iniciarCatalogo() {
   function abrirModelo(produto) {
     modelo = produto;
     document.querySelector('#model-title').textContent = produto.nome;
-    const linha = produto.categoria === 'consulta' ? '' : ` · ${CATEGORIAS[produto.categoria]}`;
-    document.querySelector('[data-model-ref]').textContent = `Referência ${produto.ref}${linha}`;
+    document.querySelector('[data-model-ref]').textContent = `Referência ${produto.ref} · ${CATEGORIAS[produto.categoria]}`;
     document.querySelector('[data-pack-size]').textContent = pecasPorEmbalagem(produto.ref) === 1
       ? '1 peça por embalagem' : '3 peças por embalagem';
     mostrarVistas(produto);
@@ -424,7 +451,7 @@ function iniciarCatalogo() {
     for (const filtro of filtros) filtro.setAttribute('aria-pressed', String(filtro.dataset.category === categoria));
     const lista = catalogoVisivel.filter(p => (categoria === 'todos' || p.categoria === categoria)
       && normalizar(`${p.ref} ${p.nome} ${CATEGORIAS[p.categoria]}`).includes(termo));
-    if (lista.some(p => p.ref === termo)) lista.sort((a, b) => Number(b.ref === termo) - Number(a.ref === termo));
+    lista.sort((a, b) => Number(b.ref === termo) - Number(a.ref === termo) || compararProdutos(a, b));
 
     catalogo.replaceChildren();
     for (const produto of lista) {
@@ -468,7 +495,7 @@ function iniciarCatalogo() {
       const meta = criar('div', 'product-meta');
       meta.append(
         criar('span', 'product-ref', `Ref. ${produto.ref}`),
-        criar('span', 'product-category', produto.categoria === 'consulta' ? '' : CATEGORIAS[produto.categoria]),
+        criar('span', 'product-category', CATEGORIAS[produto.categoria]),
       );
 
       const titulo = criar('h3');

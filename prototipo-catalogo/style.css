@@ -360,7 +360,7 @@ h2 {
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: clamp(29rem, 46.875vw, 49rem);
+  min-height: clamp(24rem, 46.875vw, 49rem);
   overflow: clip;
   background: #eee0d1;
   color: #332722;
@@ -376,7 +376,7 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 85% center;
+  object-position: right top;
 }
 
 .hero::after {
@@ -445,20 +445,25 @@ h2 {
 
 @media (max-width: 540px) {
   .hero {
-    align-items: start;
-    min-height: clamp(40rem, 133.333vw, 45rem);
+    min-height: auto;
+  }
+
+  .hero-campaign {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
   }
 
   .hero-campaign img {
-    object-position: 56% top;
+    object-position: center bottom;
   }
 
   .hero::after {
-    background: linear-gradient(180deg, rgb(248 238 226 / 83%), rgb(248 238 226 / 58%) 24%, transparent 42%);
+    content: none;
   }
 
   .hero-content {
-    padding-block: 1.25rem 0;
+    padding-block: 1.25rem 1rem;
   }
 
   .hero-copy {
@@ -1129,6 +1134,7 @@ fieldset {
   border: 0;
   padding: 0;
   margin: 1rem 0 0;
+  min-inline-size: 0;
 }
 
 legend {
@@ -1384,6 +1390,8 @@ legend {
     inset: 100% 0 auto;
     display: none;
     padding: 0.85rem 1rem 1.1rem;
+    max-height: calc(100dvh - 4.65rem - 1px);
+    overflow-y: auto;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     box-shadow: var(--shadow);
@@ -1485,7 +1493,6 @@ legend {
     max-height: 11.5rem;
   }
 
-
   .order-line {
     grid-template-columns: minmax(0, 1fr) 4.6rem;
   }
@@ -1537,7 +1544,7 @@ legend {
 .size-grid { grid-template-columns: 1fr; }
 .size-box {
   display: grid;
-  grid-template-columns: minmax(70px, 1fr) minmax(140px, auto);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 4px 8px;
 }
@@ -1585,6 +1592,7 @@ legend {
   .model-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
 }
 @media (max-width: 460px) {
+  .dialog { padding: 1rem; }
   .model-media .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .model-media .model-view { display: grid; justify-items: center; padding: 4px; font-size: .75rem; }
 }
