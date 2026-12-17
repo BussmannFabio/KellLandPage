@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça as linhas de moda íntima da Kellynha e monte sua intenção de pedido pelo WhatsApp. Produção própria em Guaratinguetá desde 1984.">
+  <meta name="theme-color" content="#28225e">
+  <meta property="og:title" content="Kellynha | Moda íntima desde 1984">
+  <meta property="og:description" content="Moda íntima adulta e infantil para toda a família, com produção própria em Guaratinguetá desde 1984.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/og.png">
+  <title>Kellynha | Moda íntima desde 1984</title>
+  <link rel="icon" type="image/png" href="./assets/marca-claro.png">
+  <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+  <script src="./catalogo.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Kellynha, início">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/marca-escuro.png">
+          <img src="./assets/marca-claro.png" alt="Símbolo flor de algodão Kellynha" width="52" height="44">
+        </picture>
+        <span>
+          <strong>Kellynha</strong>
+          <small>Moda íntima</small>
+        </span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Navegação principal" data-nav>
+        <a href="#produtos">Catálogo</a>
+        <a href="#atacado">Como comprar</a>
+        <a href="#sobre">Nossa história</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="button button-outline header-order" type="button" data-open-order hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7Z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+          </svg>
+          <span>Meu pedido</span>
+          <span class="cart-badge" data-cart-count aria-live="polite">0</span>
+        </button>
+        <a class="button header-contact" href="#produtos" aria-label="Buscar produtos" data-search-link>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+          </svg>
+          <span>Buscar</span>
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+          <span class="sr-only" data-menu-label>Abrir menu</span>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <picture class="hero-campaign">
+        <source media="(max-width: 540px)" srcset="./assets/campanha-bem-estar-mobile.webp" width="900" height="1200">
+        <img src="./assets/campanha-bem-estar-desktop.webp"
+             alt="Modelo adulta usando uma peça rosa Kellynha em um ambiente iluminado por luz natural"
+             width="1920" height="900" fetchpriority="high">
+      </picture>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <h1 id="hero-title">Conforto que faz bem.</h1>
+          <p class="hero-text">Tecidos de qualidade e toque macio para acompanhar o seu dia.</p>
+          <div class="actions">
+            <a class="button button-lg" href="#produtos">Ver catálogo</a>
+            <a class="hero-contact" href="#contato">Falar com a fábrica</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="produtos" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="catalog-title">Catálogo de produtos</h2>
+          <p>Escolha pelo menos <strong>5 dúzias por modelo e tamanho</strong>. A partir daí, acrescente uma dúzia por vez.</p>
+        </div>
+
+        <div class="catalog-controls" data-catalog-controls hidden>
+          <div class="filters" role="group" aria-label="Filtrar por linha">
+            <button type="button" data-category="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-category="feminino-adulto" aria-pressed="false">Feminino adulto</button>
+            <button type="button" data-category="feminino-infantil" aria-pressed="false">Feminino infantil</button>
+            <button type="button" data-category="masculino-infantil" aria-pressed="false">Masculino infantil</button>
+            <button type="button" data-category="masculino-adulto" aria-pressed="false">Masculino adulto</button>
+          </div>
+          <label class="search-label" for="catalog-search">
+            <span class="sr-only">Buscar por modelo ou referência</span>
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input id="catalog-search" type="search" placeholder="Buscar modelo ou referência" autocomplete="off">
+          </label>
+          <button type="button" class="text-button" data-clear-catalog>Limpar filtros</button>
+        </div>
+        <p class="result-count" data-result-count role="status"></p>
+
+        <div class="product-grid" data-catalog></div>
+        <p class="empty" data-catalog-empty hidden>Nenhum modelo encontrado. Tente outra referência ou limpe a busca.</p>
+        <noscript>
+          <p class="empty">Ative o JavaScript para montar seu pedido online ou <a class="text-button" href="https://wa.me/5512991464471">consulte o catálogo pelo WhatsApp</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section wholesale" id="atacado" aria-labelledby="wholesale-title">
+      <div class="container split">
+        <div class="split-copy">
+          <h2 id="wholesale-title">Como comprar no atacado</h2>
+          <p>Para lojistas, sacoleiras e revendedores de todo o Brasil. Combine referências infantis e adultas no mesmo pedido e converse direto com nossa equipe comercial.</p>
+          <ul class="wholesale-list">
+            <li>Escolha pelo menos 60 peças (5 dúzias) por modelo e tamanho. Acrescente 12 peças por vez.</li>
+            <li>Cada embalagem contém 3 peças. Os boxers 1000 e 1010 têm embalagem individual.</li>
+            <li>Confirme valores, disponibilidade e prazo pelo WhatsApp.</li>
+          </ul>
+          <a class="button button-light button-lg" href="#produtos" data-channel-link="Atacado">Montar pedido de atacado</a>
+        </div>
+
+        <div class="wholesale-showcase">
+          <div class="showcase-card showcase-main">
+            <img src="./assets/fem1.png" alt="Peças infantis estampadas da linha Kellynha" width="416" height="346" loading="lazy">
+            <span>Linha infantil estampada</span>
+          </div>
+          <div class="showcase-card showcase-side">
+            <img src="./assets/linha-cuecas-adulto.webp" alt="Linha de cuecas adultas Kellynha" width="320" height="240" loading="lazy">
+            <span>Linha masculina</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="sobre" aria-labelledby="about-title">
+      <div class="container split">
+        <figure class="factory-frame">
+          <img class="factory-photo" src="./assets/fabrica.png" alt="Fachada da fábrica da Kellynha em Guaratinguetá, SP" width="765" height="472" loading="lazy">
+          <figcaption>Parque fabril próprio · Guaratinguetá — SP</figcaption>
+        </figure>
+        <div class="split-copy">
+          <h2 id="about-title">Cuidado em cada peça, desde 1984.</h2>
+          <p>Em Guaratinguetá, no Vale do Paraíba, a Kellynha produz moda íntima pensada para acompanhar diferentes fases da vida — da infância à rotina adulta.</p>
+          <p>Da seleção das malhas e elásticos ao corte e acabamento final, cada etapa acontece dentro da nossa própria fábrica para manter padrão constante e conforto real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato" aria-labelledby="contact-title">
+      <div class="container contact-card">
+        <div class="contact-copy">
+          <h2 id="contact-title">Fale direto com a Kellynha</h2>
+          <p>Dúvidas sobre disponibilidade de cores, prazos ou tabela de atacado? Nossa equipe responde pelo WhatsApp.</p>
+        </div>
+        <div>
+          <form id="contact-form" class="contact-form" hidden>
+            <label>Seu nome
+              <input id="contact-name" name="nome" autocomplete="name" required maxlength="80">
+            </label>
+            <label>Como podemos ajudar?
+              <textarea name="mensagem" rows="3" required maxlength="500" placeholder="Ex.: Quero saber quais cores estão disponíveis."></textarea>
+            </label>
+            <button class="button button-lg" type="submit">Abrir conversa no WhatsApp</button>
+            <p class="field-note">Sua mensagem abre preenchida para você revisar e enviar.</p>
+          </form>
+          <noscript><a class="button" href="https://wa.me/5512991464471">Chamar no WhatsApp</a></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio">
+          <img src="./assets/marca-escuro.png" alt="Símbolo flor de algodão Kellynha" width="52" height="44">
+          <span><strong>Kellynha</strong><small>Moda íntima</small></span>
+        </a>
+        <p>Produção própria de moda íntima adulta e infantil em Guaratinguetá, SP, desde 1984.</p>
+      </div>
+
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="https://wa.me/5512991464471" target="_blank" rel="noopener noreferrer">WhatsApp: (12) 99146-4471</a></li>
+          <li><a href="tel:+551231226049">Telefone: (12) 3122-6049</a></li>
+          <li><a href="mailto:confeccoeskellynha@gmail.com">confeccoeskellynha@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Endereço</h2>
+        <address>
+          Rua Vereador Octaviano do Nascimento Monteiro, 365<br>
+          Guaratinguetá — SP · CEP 12522-150
+        </address>
+      </div>
+
+      <div>
+        <h2>Acompanhe</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/kellynhaconf/" target="_blank" rel="noopener noreferrer">@kellynhaconf</a></li>
+          <li><a href="#produtos">Catálogo</a></li>
+          <li><a href="#atacado">Como comprar</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <small>© <span data-year></span> Kellynha Ltda. Todos os direitos reservados.</small>
+      <small>CNPJ 53.405.783/0001-50</small>
+    </div>
+  </footer>
+
+  <div class="sticky-bar" data-sticky-bar hidden>
+    <div class="container sticky-bar-inner">
+      <div class="sticky-bar-info">
+        <strong data-sticky-total>0 peças</strong>
+        <span data-sticky-status>Seu pedido</span>
+      </div>
+      <button type="button" class="button" data-open-order>Revisar pedido</button>
+    </div>
+  </div>
+
+  <dialog id="model-dialog" class="dialog" aria-labelledby="model-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="model-title"></h2>
+        <p class="field-note" data-model-ref></p>
+      </div>
+      <form method="dialog">
+        <button class="close-button" aria-label="Fechar seleção">×</button>
+      </form>
+    </div>
+
+    <div class="model-layout">
+      <div class="model-media" data-model-media hidden>
+        <button class="model-zoom" type="button" aria-label="Ampliar foto" aria-pressed="false" data-model-zoom>
+          <img width="800" height="640" alt="" data-model-image>
+        </button>
+        <div class="filters" data-model-views role="group" aria-label="Fotos do produto"></div>
+      </div>
+      <div class="model-detail">
+        <p class="field-note" data-pack-size></p>
+        <p class="field-note" data-model-consult hidden>Tamanhos e disponibilidade sob consulta com a Kellynha.</p>
+        <a class="button full-width" href="#contato" data-consult-model hidden>Consultar pelo WhatsApp</a>
+        
+        <form id="model-form">
+          <fieldset>
+            <legend>Dúzias por tamanho</legend>
+            <p class="field-note">Mínimo de 5 dúzias por tamanho. Acrescente 1 dúzia por vez.</p>
+            <div class="size-grid" data-sizes></div>
+          </fieldset>
+          <div class="model-actions">
+            <p class="form-message" role="status" data-model-total></p>
+            <button class="button button-lg full-width" type="submit">Adicionar ao pedido</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="order-dialog" class="dialog order-dialog" aria-labelledby="order-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="order-title">Meu pedido</h2>
+      </div>
+      <form method="dialog">
+        <button class="close-button" aria-label="Fechar pedido">×</button>
+      </form>
+    </div>
+
+    <p class="order-empty" data-order-empty>Seu pedido ainda está vazio. Escolha um modelo no catálogo acima para começar.</p>
+    <div class="order-lines" data-order-lines></div>
+
+    <form id="order-form" class="order-details" data-order-details hidden>
+      <div class="order-fields">
+        <label class="field-wide" for="order-name">Nome do cliente
+          <input id="order-name" name="nome" autocomplete="name" required maxlength="80">
+        </label>
+        <input id="channel" type="hidden" value="Atacado">
+        <label for="order-cnpj">CNPJ
+          <input id="order-cnpj" name="cnpj" required maxlength="18" placeholder="00.000.000/0000-00">
+        </label>
+        <label for="order-phone">Telefone de contato
+          <input id="order-phone" name="telefone" type="tel" autocomplete="tel" required maxlength="24" placeholder="(00) 00000-0000">
+        </label>
+        <label class="field-wide" for="destination">Endereço completo
+          <textarea id="destination" name="destino" rows="2" autocomplete="street-address" required maxlength="250" placeholder="Rua, número, complemento, bairro, cidade/UF e CEP"></textarea>
+        </label>
+        <label class="field-wide" for="order-notes">Observações (opcional)
+          <textarea id="order-notes" name="observacoes" rows="2" maxlength="350" placeholder="Ex.: Gostaria de consultar as cores disponíveis."></textarea>
+        </label>
+      </div>
+
+      <div class="order-summary">
+        <div>
+          <strong>Total do pedido</strong>
+          <strong data-order-total></strong>
+        </div>
+      </div>
+
+      <p class="order-disclaimer">O WhatsApp abre com o resumo preenchido. Revise a mensagem e toque em enviar para falar com a equipe.</p>
+
+      <button type="submit" class="button button-lg full-width" data-send-order disabled>Abrir pedido no WhatsApp</button>
+      <button type="button" class="button button-outline full-width" data-copy-order disabled>Copiar mensagem do pedido</button>
+      <p class="form-message" role="status" data-order-feedback></p>
+    </form>
+
+    <form method="dialog" class="continue-shopping">
+      <button class="text-button">Continuar escolhendo modelos</button>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" data-toast hidden></div>
+</body>
+</html>
