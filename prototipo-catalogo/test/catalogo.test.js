@@ -70,3 +70,19 @@ test('organiza a mensagem pela linha, referência numérica e ordem da grade', (
     ],
   );
 });
+
+test('inclui as novas referências fotografadas na linha do catálogo do Drive', () => {
+  const novasReferencias = {
+    'feminino-adulto': ['329', '330', '337', '339', '530', '765', '780', '795'],
+    'feminino-infantil': ['285', '295', '320', '745', '750'],
+    'masculino-infantil': ['1111', '1801', '1913'],
+  };
+  assert.equal(new Set(produtos.map(produto => produto.ref)).size, produtos.length);
+  for (const [categoria, referencias] of Object.entries(novasReferencias)) {
+    for (const ref of referencias) {
+      const produto = produtos.find(item => item.ref === ref);
+      assert.equal(produto?.categoria, categoria, ref);
+      assert.ok(fotosDoProduto(produto).length, ref);
+    }
+  }
+});
