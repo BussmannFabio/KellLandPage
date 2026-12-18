@@ -42,14 +42,16 @@ export function itensValidos(entrada) {
   if (!Array.isArray(entrada)) return [];
   for (const linha of entrada) {
     const produto = porReferencia.get(linha?.ref);
+    const tamanho = linha?.tamanho === 'Único' && (linha.ref === '1111' || linha.ref === '1913')
+      ? 'JV' : linha?.tamanho;
     if (
-      !produto?.tamanhos.includes(linha?.tamanho)
+      !produto?.tamanhos.includes(tamanho)
       || !quantidadeValida(linha.pecas)
       || !fotosDoProduto(produto).length
     ) continue;
-    const id = chave(linha.ref, linha.tamanho);
+    const id = chave(linha.ref, tamanho);
     const pecas = (itens.get(id)?.pecas ?? 0) + linha.pecas;
-    if (pecas <= LIMITE_PECAS_POR_TAMANHO) itens.set(id, { ref: linha.ref, tamanho: linha.tamanho, pecas });
+    if (pecas <= LIMITE_PECAS_POR_TAMANHO) itens.set(id, { ref: linha.ref, tamanho, pecas });
   }
   return [...itens.values()];
 }

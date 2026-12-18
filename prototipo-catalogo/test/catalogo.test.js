@@ -86,3 +86,20 @@ test('inclui as novas referências fotografadas na linha do catálogo do Drive',
     }
   }
 });
+
+test('expõe a grade conferida no Kellynha App também para os produtos que estavam sob consulta', () => {
+  assert.equal(produtos.filter(produto => fotosDoProduto(produto).length && produto.tamanhos.length > 0).length, 42);
+  const grade = Object.fromEntries(produtos.map(produto => [produto.ref, produto.tamanhos]));
+  assert.deepEqual(grade['295'], ['14']);
+  assert.deepEqual(grade['330'], ['EG']);
+  assert.deepEqual(grade['795'], ['EXG']);
+  assert.deepEqual(grade['700'], ['P', 'M', 'G', 'GG']);
+});
+
+test('preserva seleções juvenis salvas antes da correção da grade', () => {
+  for (const ref of ['1111', '1913']) {
+    const antigo = { ref, tamanho: 'Único', pecas: 60 };
+    assert.deepEqual(itensValidos([antigo]), [{ ...antigo, tamanho: 'JV' }]);
+    assert.match(montarMensagem([antigo]), /Tam\. JV/);
+  }
+});
