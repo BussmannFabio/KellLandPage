@@ -641,6 +641,24 @@ input, select, textarea {
   object-fit: contain;
 }
 
+.product-photo .product-back {
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover .has-back-photo .product-back {
+    opacity: 1;
+  }
+}
+
+.product-photo .product-badge {
+  z-index: 1;
+}
+
 .product-photo.no-photo {
   display: flex;
   flex-direction: column;

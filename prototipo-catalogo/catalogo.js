@@ -489,6 +489,20 @@ function iniciarCatalogo() {
       img.src = `./assets/${fotos[vista][1]}`;
       media.append(img);
 
+      const verso = fotos.find(([rotulo]) => rotulo === 'Costas');
+      if (verso) {
+        const imagemVerso = criar('img', 'product-back');
+        imagemVerso.alt = '';
+        imagemVerso.loading = 'lazy';
+        imagemVerso.decoding = 'async';
+        imagemVerso.width = img.width;
+        imagemVerso.height = img.height;
+        imagemVerso.addEventListener('load', () => media.classList.add('has-back-photo'), { once: true });
+        imagemVerso.addEventListener('error', () => imagemVerso.remove(), { once: true });
+        imagemVerso.src = `./assets/${verso[1]}`;
+        media.append(imagemVerso);
+      }
+
       if (noPedido) {
         media.append(criar('span', 'product-badge', `${noPedido} pçs no pedido`));
       }
